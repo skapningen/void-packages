@@ -1,0 +1,31 @@
+# Template file for 'ja2-stracciatella-nightly'
+pkgname=ja2-stracciatella-nightly
+version=261118
+revision=1
+#archs="i686 x86_64"
+#build_wrksrc=
+build_style=cmake
+build_helper="rust"
+configure_args="-DCMAKE_INSTALL_PREFIX=/usr -DEXTRA_DATA_DIR=/usr/share/ja2"
+#make_build_args=""
+#make_install_args=""
+#conf_files=""
+#make_dirs="/var/log/dir 0755 root root"
+hostmakedepends="rust cargo git cmake"
+makedepends="SDL3-devel fltk-devel"
+depends="SDL3 fltk"
+short_desc="Port of the tactical role-playing game Jagged Alliance 2"
+maintainer=" <13951517+skapningen@users.noreply.github.com>"
+license="custom:Strategy First Inc. Source Code License Agreement OR Public Domain"
+homepage="https://ja2-stracciatella.github.io/"
+#changelog=""
+#distfiles=""
+#checksum=badbadbadbadbadbadbadbadbadbadbadbadbadbadbadbadbadbadbadbadbadb
+
+do_fetch() {
+	git clone -b nightly --single-branch "https://github.com/ja2-stracciatella/ja2-stracciatella.git" "${wrksrc}"
+}
+
+post_install() {
+	vlicense "SFI Source Code license agreement.txt" LICENSE
+}
