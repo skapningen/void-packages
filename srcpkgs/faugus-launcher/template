@@ -1,0 +1,22 @@
+# Template file for 'faugus-launcher'
+pkgname=faugus-launcher
+version=2.5.9
+revision=1
+#archs="i686 x86_64"
+#build_wrksrc=
+build_style=meson
+#configure_args=""
+#make_build_args=""
+#make_install_args=""
+#conf_files=""
+#make_dirs="/var/log/dir 0755 root root"
+# hostmakedepends=""
+makedepends="gettext"
+depends="python3-icoextract python3-Pillow python3-gobject python3-requests python3-vdf python3-psutil gtk4 libmanette libadwaita"
+short_desc="Lightweight app for running Windows games using UMU-Launcher"
+maintainer=" <13951517+skapningen@users.noreply.github.com>"
+license="MIT"
+homepage="https://github.com/Faugus/faugus-launcher"
+#changelog=""
+distfiles="https://github.com/Faugus/faugus-launcher/archive/refs/tags/${version}.tar.gz"
+checksum=86ad26a1f7ca44a0d5e61a459dc1189dcb95868f4168dcceadcc03e576bd2ac7
