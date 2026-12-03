@@ -1,0 +1,42 @@
+# Template file for 'ArxLibertatis'
+pkgname=ArxLibertatis
+version=1.2.1
+revision=1
+#archs="i686 x86_64"
+#build_wrksrc=
+build_style=cmake
+configure_args="-DCMAKE_BUILD_TYPE=Release
+	-DCMAKE_CXX_FLAGS_RELEASE='-DNDEBUG'
+	-DBUILD_IO_LIBRARY=OFF
+	-DRUNTIME_DATADIR=''
+	-DINSTALL_SCRIPTS=ON
+	-DSTRICT_USE=ON
+	-DUSE_NATIVE_FS=ON
+	-DUSE_OPENAL=ON
+	-DUSE_OPENGL=ON
+	-DBUILD_TESTS=OFF
+	-DWITH_SDL=2
+	-DWITH_OPENGL=epoxy"
+#make_build_args=""
+#make_install_args=""
+#conf_files=""
+#make_dirs="/var/log/dir 0755 root root"
+hostmakedepends="boost-headers glm libepoxy-devel"
+makedepends="zlib-devel SDL2-devel libopenal-devel freetype-devel libcurl-devel"
+depends="zlib SDL2 libopenal freetype libepoxy libcurl qt6-core qt6-concurrent qt6-gui qt6-widgets"
+short_desc="Cross-platform port of Arx Fatalis, a first-person role-playing game"
+maintainer=" <13951517+skapningen@users.noreply.github.com>"
+license="GPL-3.0-or-later"
+homepage="http://arx-libertatis.org"
+#changelog=""
+distfiles="https://arx-libertatis.org/files/arx-libertatis-${version}.tar.xz"
+checksum="aafd8831ee2d187d7647ad671a03aabd2df3b7248b0bac0b3ac36ffeb441aedf"
+
+post_install() {
+	rm -rf "$DESTDIR/usr/share/blender"
+	vdoc README.md
+	vdoc CHANGELOG
+	vdoc AUTHORS
+	vlicense LICENSE
+	vlicense LICENSE.DejaVu
+}
