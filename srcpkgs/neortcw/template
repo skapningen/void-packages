@@ -1,0 +1,34 @@
+# Template file for 'neortcw'
+pkgname=neortcw
+version=1.0.0
+revision=1
+archs="i686 x86_64"
+#build_wrksrc=
+build_style=cmake
+#configure_args=""
+#make_build_args=""
+#make_install_args=""
+#conf_files=""
+#make_dirs="/var/log/dir 0755 root root"
+# hostmakedepends=""
+makedepends="SDL2-devel zlib-devel freetype-devel libopenal-devel libogg-devel libvorbis-devel opus-devel libcurl-devel"
+depends="SDL2 zlib freetype libopenal libogg libvorbis opus libcurl"
+short_desc="Return to Castle Wolfenstein source port, based on iortcw and ioq3"
+maintainer=" <13951517+skapningen@users.noreply.github.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/klaussilveira/neortcw"
+#changelog=""
+distfiles="https://github.com/klaussilveira/neortcw/archive/refs/tags/${version}.tar.gz"
+checksum=9af7567a2bb9f58a4849c7ddbfd1798eb8898c90f04310f8d969a6e92ddf762b
+
+do_install() {
+	vdoc README.md
+	vdoc rend2-readme.md
+	cd build
+	vmkdir "usr/lib/${pkgname}"
+	vbin iowolfsp.$XBPS_TARGET_MACHINE
+	vbin iowolfmp.$XBPS_TARGET_MACHINE
+	vbin iowolfded.$XBPS_TARGET_MACHINE
+	vcopy main "usr/lib/${pkgname}"
+	# vcopy renderer*so "usr/lib/${pkgname}/main"
+}
