@@ -1,7 +1,7 @@
 # Template file for 'faugus-launcher'
 pkgname=faugus-launcher
 version=2.6.3
-revision=1
+revision=2
 #archs="i686 x86_64"
 #build_wrksrc=
 build_style=meson
@@ -10,7 +10,7 @@ build_style=meson
 #make_install_args=""
 #conf_files=""
 #make_dirs="/var/log/dir 0755 root root"
-hostmakedepends="python3-packaging-bootstrap"
+hostmakedepends="python3-packaging-bootstrap gtk4-update-icon-cache"
 makedepends="gettext"
 depends="python3-icoextract python3-Pillow python3-gobject python3-requests python3-vdf python3-psutil gtk4 libmanette libadwaita libwebkitgtk60"
 short_desc="Lightweight app for running Windows games using UMU-Launcher"
